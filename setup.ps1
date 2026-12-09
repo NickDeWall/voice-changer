@@ -12,6 +12,6 @@ Run $py -m pip install -r .venv\requirements.txt
 Run $py -c "import torch; assert torch.cuda.is_available(), 'CUDA not available'; print(torch.__version__, torch.cuda.get_device_name(0))"
 
 Push-Location vendor\seed-vc
-Run $py inference.py --source "examples\source\TECHNOPOLIS - 2085 [vocals]_[cut_14sec].wav" --target examples\reference\s1p1.wav --output "$PSScriptRoot\out\smoke" --f0-condition True --diffusion-steps 25
+Run $py inference.py --source "examples\source\Wiz Khalifa,Charlie Puth - See You Again [vocals]_[cut_28sec].wav" --target examples\reference\s1p1.wav --output "$PSScriptRoot\out\smoke" --f0-condition True --diffusion-steps 25
 Pop-Location
 Get-ChildItem out\smoke
