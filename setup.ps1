@@ -9,6 +9,7 @@ Run $py -m pip install --upgrade pip
 Run $py -m pip install torch==2.4.0 torchvision==0.19.0 torchaudio==2.4.0 --index-url https://download.pytorch.org/whl/cu121
 Get-Content vendor\seed-vc\requirements.txt | Where-Object { $_ -notmatch '^torch' } | Set-Content .venv\requirements.txt
 Run $py -m pip install -r .venv\requirements.txt
+Run $py -m pip install sounddevice
 Run $py -c "import torch; assert torch.cuda.is_available(), 'CUDA not available'; print(torch.__version__, torch.cuda.get_device_name(0))"
 
 Push-Location vendor\seed-vc
