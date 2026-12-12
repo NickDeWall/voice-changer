@@ -9,7 +9,7 @@ import soundfile as sf
 SR = 44100
 
 
-def slice_audio(y, sr=SR, min_s=2.0, max_s=15.0, top_db=40):
+def slice_bounds(y, sr=SR, min_s=2.0, max_s=15.0, top_db=40):
     max_n = int(max_s * sr)
     chunks, start, end = [], None, None
     for s, e in librosa.effects.split(y, top_db=top_db):
@@ -27,7 +27,11 @@ def slice_audio(y, sr=SR, min_s=2.0, max_s=15.0, top_db=40):
             start, end = s, e
     if start is not None:
         chunks.append((start, end))
-    return [y[s:e] for s, e in chunks if e - s >= min_s * sr]
+    return [(s, e) for s, e in chunks if e - s >= min_s * sr]
+
+
+def slice_audio(y, **kw):
+    return [y[s:e] for s, e in slice_bounds(y, **kw)]
 
 
 def main():
